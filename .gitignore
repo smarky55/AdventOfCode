@@ -361,3 +361,6 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+
+# Advent of code -- don't include user's input files
+AdventOfCode2025/input/*_input.txt
