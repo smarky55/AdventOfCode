@@ -30,6 +30,9 @@
     <ClCompile Include="Day3.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="Day4.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="common.h">
@@ -47,5 +50,18 @@
     <ClInclude Include="Day3.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="Day4.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <Text Include="input\1_example.txt" />
+    <Text Include="input\1_input.txt" />
+    <Text Include="input\2_example.txt" />
+    <Text Include="input\2_input.txt" />
+    <Text Include="input\3_example.txt" />
+    <Text Include="input\3_input.txt" />
+    <Text Include="input\4_example.txt" />
+    <Text Include="input\4_input.txt" />
   </ItemGroup>
 </Project>

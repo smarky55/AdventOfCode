@@ -131,6 +131,7 @@
     <ClCompile Include="Day1.cpp" />
     <ClCompile Include="Day2.cpp" />
     <ClCompile Include="Day3.cpp" />
+    <ClCompile Include="Day4.cpp" />
     <ClCompile Include="Solution.cpp" />
   </ItemGroup>
   <ItemGroup>
@@ -138,7 +139,18 @@
     <ClInclude Include="Day1.h" />
     <ClInclude Include="Day2.h" />
     <ClInclude Include="Day3.h" />
+    <ClInclude Include="Day4.h" />
     <ClInclude Include="Solution.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <Text Include="input\1_example.txt" />
+    <Text Include="input\1_input.txt" />
+    <Text Include="input\2_example.txt" />
+    <Text Include="input\2_input.txt" />
+    <Text Include="input\3_example.txt" />
+    <Text Include="input\3_input.txt" />
+    <Text Include="input\4_example.txt" />
+    <Text Include="input\4_input.txt" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
