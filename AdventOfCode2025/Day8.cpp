@@ -26,7 +26,8 @@ Day8::DataT Day8::parseInput(const std::string& input) {
   return ret;
 }
 
-static int64_t sqr(int64_t x) {
+namespace {
+int64_t sqr(int64_t x) {
   return x * x;
 }
 
@@ -39,7 +40,7 @@ struct Edge {
   }
 };
 
-static bool operator<(const Edge& left, const Edge& right) {
+bool operator<(const Edge& left, const Edge& right) {
   return left.lenSquared() < right.lenSquared();
 }
 
@@ -50,29 +51,29 @@ struct Tree {
   }
 };
 
-static bool operator<(const Tree& left, const Tree& right) {
+bool operator<(const Tree& left, const Tree& right) {
   return left.points.size() < right.points.size();
 }
 
-static bool operator>(const Tree& left, const Tree& right) {
+bool operator>(const Tree& left, const Tree& right) {
   return left.points.size() > right.points.size();
 }
 
 using TreeIter = std::vector<Tree>::iterator;
 
-static TreeIter findTree(std::vector<Tree>& trees, const Point* point) {
+TreeIter findTree(std::vector<Tree>& trees, const Point* point) {
   return std::ranges::find_if(trees, [point](const Tree& tree) { return tree.contains(point); });
 }
 
-static auto findTrees(std::vector<Tree>& trees, const Edge& edge) {
+auto findTrees(std::vector<Tree>& trees, const Edge& edge) {
   return std::make_pair(findTree(trees, edge.p1), findTree(trees, edge.p2));
 }
 
-static bool isTree(const std::vector<Tree>& trees, TreeIter it) {
+bool isTree(const std::vector<Tree>& trees, TreeIter it) {
   return it != trees.end();
 }
 
-static Tree combineTrees(const std::vector<Tree>& trees, TreeIter tree1, TreeIter tree2, const Edge& edge) {
+Tree combineTrees(const std::vector<Tree>& trees, TreeIter tree1, TreeIter tree2, const Edge& edge) {
   Tree newTree;
   if (isTree(trees, tree1)) {
     newTree.points.insert_range(tree1->points);
@@ -85,12 +86,13 @@ static Tree combineTrees(const std::vector<Tree>& trees, TreeIter tree1, TreeIte
   return newTree;
 }
 
-static void safeDelete(std::vector<Tree>& trees, TreeIter it) {
+void safeDelete(std::vector<Tree>& trees, TreeIter it) {
   if (isTree(trees, it)) {
     *it = trees.back();
     trees.pop_back();
   }
 };
+}  // namespace
 
 uint64_t Day8::runPart1(const DataT& input) {
   std::vector<Edge> edges;
@@ -113,7 +115,7 @@ uint64_t Day8::runPart1(const DataT& input) {
         using std::swap;
         swap(tree1, tree2);
       }
-      
+
       safeDelete(trees, tree2);
       safeDelete(trees, tree1);
       trees.push_back(newTree);
